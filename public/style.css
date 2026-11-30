@@ -452,6 +452,116 @@ main {
 }
 
 /* SKILLS */
+
+/* UNIFIED SKILLS & CERTIFICATIONS VAULT */
+.unified-skills-box {
+  margin-bottom: 36px;
+}
+
+.skills-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.skill-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 16px;
+  background: var(--surface-muted);
+  color: var(--text-main);
+  border: 2px solid var(--stroke-color);
+  font-weight: 600;
+  font-size: 0.94rem;
+  transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.skill-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--p2);
+}
+
+.skill-pill i {
+  color: var(--p2);
+  font-size: 1rem;
+}
+
+[data-theme="light"] .skill-pill i {
+  color: #111111;
+}
+
+.certs-header {
+  margin-bottom: 20px;
+}
+
+.certs-heading {
+  margin: 0 0 4px;
+  font-size: var(--step-1);
+}
+
+.certs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 16px;
+}
+
+button.cert-card {
+  text-align: left;
+  font-family: inherit;
+  color: var(--text-main);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px;
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+}
+
+button.cert-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0 var(--shadow-color);
+  border-color: var(--p1);
+}
+
+.cert-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.cert-type {
+  padding: 2px 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  border: 2px solid var(--stroke-color);
+}
+
+.cert-card-top i {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  transition: color 0.14s ease, transform 0.14s ease;
+}
+
+button.cert-card:hover .cert-card-top i {
+  color: var(--p1);
+  transform: translate(2px, -2px);
+}
+
+.cert-name {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.cert-issuer {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
 .skills-categories {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

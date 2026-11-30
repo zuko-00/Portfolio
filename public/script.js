@@ -68,10 +68,10 @@
     viewer.src = '';
   }
 
-  document.querySelectorAll('.skill-chip.has-cert').forEach((btn) => {
+  document.querySelectorAll('.has-cert').forEach((btn) => {
     btn.addEventListener('click', () => {
       const url = btn.dataset.cert;
-      const title = btn.dataset.title || 'Skill';
+      const title = btn.dataset.title || 'Credential';
       if (url) openModal(url, title);
     });
   });
