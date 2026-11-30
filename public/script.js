@@ -92,7 +92,7 @@
   if (!input || !output) return;
 
   const LINKS = {
-    github: 'https://github.com/sac-exe',
+    github: 'https://github.com/zuko-00',
     linkedin: 'https://www.linkedin.com/in/sachin-sac/',
     tryhackme: 'https://tryhackme.com/p/sac007',
     email: 'mailto:sachinjrwork@gmail.com',
