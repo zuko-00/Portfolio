@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberSec & Networking MCQ Portal</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #131a26;
+      --panel-hover: #1a2333;
+      --border: #243044;
+      --text: #e6edf7;
+      --muted: #8b9bb4;
+      --accent: #38bdf8;
+      --easy: #22c55e;
+      --medium: #f59e0b;
+      --hard: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .brand h1 { font-size: 1.25rem; color: var(--accent); letter-spacing: 0.5px; }
+    .brand p { font-size: 0.8rem; color: var(--muted); }
+    .tabs { display: flex; gap: 0.5rem; }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 1.1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { background: var(--panel-hover); }
+    .tab-btn.active[data-diff="easy"] { background: rgba(34,197,94,0.15); border-color: var(--easy); color: var(--easy); }
+    .tab-btn.active[data-diff="medium"] { background: rgba(245,158,11,0.15); border-color: var(--medium); color: var(--medium); }
+    .tab-btn.active[data-diff="hard"] { background: rgba(239,68,68,0.15); border-color: var(--hard); color: var(--hard); }
+
+    .stats-bar {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.9rem;
+      background: #0e1420;
+      padding: 0.6rem 2rem;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .stat span { font-weight: 700; color: var(--accent); }
+
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 1.5rem;
+      max-width: 1280px;
+      width: 100%;
+      margin: 1.5rem auto;
+      padding: 0 1.5rem;
+    }
+    @media (max-width: 850px) {
+      main { grid-template-columns: 1fr; }
+    }
+
+    .quiz-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .q-text {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+    .options { display: flex; flex-direction: column; gap: 0.75rem; }
+    .option-btn {
+      text-align: left;
+      background: #0f1622;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.9rem 1.1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .option-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--panel-hover); }
+    .option-btn.correct { background: rgba(34,197,94,0.15); border-color: var(--easy); color: #86efac; }
+    .option-btn.wrong { background: rgba(239,68,68,0.15); border-color: var(--hard); color: #fca5a5; }
+    .option-btn:disabled { cursor: default; }
+
+    .nav-controls {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+    .btn {
+      background: var(--panel-hover);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn-reset { color: var(--hard); border-color: rgba(239,68,68,0.4); }
+
+    .sidebar {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      max-height: 75vh;
+      overflow-y: auto;
+    }
+    .sidebar h3 { font-size: 0.95rem; margin-bottom: 0.75rem; color: var(--muted); }
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.4rem;
+    }
+    .grid-num {
+      aspect-ratio: 1;
+      background: #0f1622;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 4px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .grid-num.current { border-color: var(--accent); color: var(--text); font-weight: bold; }
+    .grid-num.answered-correct { background: rgba(34,197,94,0.2); border-color: var(--easy); color: var(--easy); }
+    .grid-num.answered-wrong { background: rgba(239,68,68,0.2); border-color: var(--hard); color: var(--hard); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>CyberSec &amp; Networking MCQ Portal</h1>
+      <p>300 Questions &bull; Easy, Medium &amp; Hard Sections</p>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" data-diff="easy">Easy (100)</button>
+      <button class="tab-btn" data-diff="medium">Medium (100)</button>
+      <button class="tab-btn" data-diff="hard">Hard (100)</button>
+    </div>
+  </header>
+
+  <div class="stats-bar">
+    <div class="stat">Section: <span id="stat-diff">EASY</span></div>
+    <div class="stat">Answered: <span id="stat-answered">0</span> / <span id="stat-total">0</span></div>
+    <div class="stat">Score: <span id="stat-score">0</span></div>
+    <div class="stat">Accuracy: <span id="stat-acc">0%</span></div>
+  </div>
+
+  <main>
+    <section class="quiz-card">
+      <div>
+        <div class="q-meta">
+          <span id="q-number">Question 1 of 100</span>
+          <span id="q-topic">Topic: Networking</span>
+        </div>
+        <div class="q-text" id="q-text">Loading question...</div>
+        <div class="options" id="options-container"></div>
+      </div>
+
+      <div class="nav-controls">
+        <button class="btn" id="prev-btn">&larr; Previous</button>
+        <button class="btn btn-reset" id="reset-btn">Reset Section</button>
+        <button class="btn" id="next-btn">Next &rarr;</button>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <h3>Question Navigator</h3>
+      <div class="q-grid" id="q-grid"></div>
+    </aside>
+  </main>
+
+  <script src="questions.js"></script>
+  <script>
+    let currentDiff = 'easy';
+    let currentIdx = 0;
+    let userAnswers = JSON.parse(localStorage.getItem('mcq_portal_state')) || { easy: {}, medium: {}, hard: {} };
+
+    const qNumberEl = document.getElementById('q-number');
+    const qTopicEl = document.getElementById('q-topic');
+    const qTextEl = document.getElementById('q-text');
+    const optionsEl = document.getElementById('options-container');
+    const qGridEl = document.getElementById('q-grid');
+
+    function saveState() {
+      localStorage.setItem('mcq_portal_state', JSON.stringify(userAnswers));
+    }
+
+    function updateStats() {
+      const list = QUESTION_BANK[currentDiff] || [];
+      const ansMap = userAnswers[currentDiff] || {};
+      const answeredCount = Object.keys(ansMap).length;
+      let correctCount = 0;
+      for (const [idx, chosen] of Object.entries(ansMap)) {
+        if (list[idx] && list[idx].answer === chosen) correctCount++;
+      }
+      document.getElementById('stat-diff').textContent = currentDiff.toUpperCase();
+      document.getElementById('stat-answered').textContent = answeredCount;
+      document.getElementById('stat-total').textContent = list.length;
+      document.getElementById('stat-score').textContent = correctCount;
+      document.getElementById('stat-acc').textContent = answeredCount ? Math.round((correctCount / answeredCount) * 100) + '%' : '0%';
+    }
+
+    function renderGrid() {
+      const list = QUESTION_BANK[currentDiff] || [];
+      const ansMap = userAnswers[currentDiff] || {};
+      qGridEl.innerHTML = '';
+      list.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'grid-num';
+        btn.textContent = idx + 1;
+        if (idx === currentIdx) btn.classList.add('current');
+        if (ansMap[idx] !== undefined) {
+          btn.classList.add(ansMap[idx] === item.answer ? 'answered-correct' : 'answered-wrong');
+        }
+        btn.onclick = () => { currentIdx = idx; renderQuestion(); };
+        qGridEl.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      const list = QUESTION_BANK[currentDiff] || [];
+      if (!list.length) return;
+      const q = list[currentIdx];
+      const chosen = userAnswers[currentDiff][currentIdx];
+
+      qNumberEl.textContent = `Question ${currentIdx + 1} of ${list.length}`;
+      qTopicEl.textContent = `Topic: ${q.topic}`;
+      qTextEl.textContent = q.q;
+      optionsEl.innerHTML = '';
+
+      const letters = ['A', 'B', 'C', 'D'];
+      q.options.forEach((optText, optIdx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = `<strong>${letters[optIdx]}.</strong> <span>${optText}</span>`;
+        if (chosen !== undefined) {
+          btn.disabled = true;
+          if (optIdx === q.answer) btn.classList.add('correct');
+          else if (optIdx === chosen) btn.classList.add('wrong');
+        } else {
+          btn.onclick = () => {
+            userAnswers[currentDiff][currentIdx] = optIdx;
+            saveState();
+            renderQuestion();
+          };
+        }
+        optionsEl.appendChild(btn);
+      });
+
+      updateStats();
+      renderGrid();
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentDiff = btn.dataset.diff;
+        currentIdx = 0;
+        renderQuestion();
+      };
+    });
+
+    document.getElementById('prev-btn').onclick = () => {
+      if (currentIdx > 0) { currentIdx--; renderQuestion(); }
+    };
+    document.getElementById('next-btn').onclick = () => {
+      const list = QUESTION_BANK[currentDiff] || [];
+      if (currentIdx < list.length - 1) { currentIdx++; renderQuestion(); }
+    };
+    document.getElementById('reset-btn').onclick = () => {
+      userAnswers[currentDiff] = {};
+      saveState();
+      renderQuestion();
+    };
+
+    renderQuestion();
+  </script>
+</body>
+</html>
