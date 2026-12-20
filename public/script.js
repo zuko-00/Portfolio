@@ -24,6 +24,37 @@
   });
 })();
 
+
+(async () => {
+  const el = document.getElementById("visit-stats");
+  if (!el) return;
+
+  const show = (s) => {
+    el.innerHTML =
+      '<i class="fa-regular fa-eye" aria-hidden="true"></i> Total views: ' +
+      s.total.toLocaleString() + " | Today: " + s.today.toLocaleString();
+  };
+
+  try {
+    // count only once per browser session (refresh won't inflate it)
+    if (!sessionStorage.getItem("visit-counted")) {
+      const r = await fetch("/api/visit", { method: "POST" });
+      show(await r.json());
+      sessionStorage.setItem("visit-counted", "1");
+    } else {
+      show(await (await fetch("/api/stats")).json());
+    }
+
+    // live update every 30 seconds
+    setInterval(async () => {
+      try { show(await (await fetch("/api/stats")).json()); } catch {}
+    }, 30000);
+  } catch (e) {
+    el.textContent = "";
+  }
+})();
+
+
 // 2. SCROLL-TO-TOP BUTTON
 (() => {
   const scrollTopBtn = document.querySelector('.scroll-top');

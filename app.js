@@ -3,6 +3,7 @@ require("dotenv").config();
 const express = require("express");
 const path = require("path");
 const mainRoutes = require("./routes/main");
+const statsRoutes = require("./routes/stats");
 
 const app = express();
 
@@ -12,6 +13,7 @@ app.use(express.static(path.join(__dirname, "public")));
 
 // Routes
 app.use("/", mainRoutes);
+app.use("/", statsRoutes);
 
 // Start server
 app.listen(process.env.PORT || 5000, () => {

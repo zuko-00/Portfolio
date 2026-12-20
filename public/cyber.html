@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
   <link rel="icon" href="/assets/tab_icon/SAC.png" type="image/png" sizes="32x32" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <title>CyberSec & Networking MCQ Portal</title>
   <style>
     :root {
@@ -35,13 +37,15 @@
       padding: 1rem 2rem;
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
       gap: 1rem;
     }
     .brand h1 { font-size: 1.25rem; color: var(--accent); letter-spacing: 0.5px; }
     .brand p { font-size: 0.8rem; color: var(--muted); }
-    .tabs { display: flex; gap: 0.5rem; }
+    .tabs { 
+        margin-left: auto;
+        gap: 0.5rem; 
+    }
     .tab-btn {
       background: transparent;
       border: 1px solid var(--border);
@@ -215,7 +219,7 @@
     .grid-num.answered-wrong { background: rgba(239,68,68,0.2); border-color: var(--hard); color: var(--hard); }
     .grid-num.flagged { outline: 2px solid var(--flag); outline-offset: 1px; }
 
-    /* Chrome, Edge, Safari and Opera */
+   <!--  /* Chrome, Edge, Safari and Opera */
   *::-webkit-scrollbar {
     width: 6px;
     height: 6px;
@@ -256,6 +260,7 @@
 </head>
 <body>
   <header>
+    <a class="home-nav" href="/index.html" aria-label="Go to main page"><i class="fa-solid fa-house"></i></a>
     <div class="brand">
       <h1>CyberSec &amp; Networking MCQ Portal</h1>
       <p id="brand-subtitle">Easy, Medium &amp; Hard Sections</p>
