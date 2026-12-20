@@ -10,6 +10,9 @@ function todayIST() {
 // reuse one connection (important on Vercel serverless)
 let connPromise = null;
 async function connectDB() {
+  if (!process.env.MONGODB_URI) {
+    throw new Error("MONGODB_URI environment variable is not configured");
+  }
   if (mongoose.connection.readyState === 1) return;
   if (!connPromise) {
     connPromise = mongoose

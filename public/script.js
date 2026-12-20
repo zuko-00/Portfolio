@@ -35,22 +35,38 @@
       s.total.toLocaleString() + " | Today: " + s.today.toLocaleString();
   };
 
+  const loadStats = async (url, options) => {
+    const response = await fetch(url, options);
+    if (!response.ok) {
+      throw new Error(`Stats request failed with status ${response.status}`);
+    }
+    return response.json();
+  };
+
+  const showUnavailable = (error) => {
+    console.error("Unable to load visitor stats:", error);
+    el.textContent = "View count unavailable";
+  };
+
   try {
     // count only once per browser session (refresh won't inflate it)
     if (!sessionStorage.getItem("visit-counted")) {
-      const r = await fetch("/api/visit", { method: "POST" });
-      show(await r.json());
+      show(await loadStats("/api/visit", { method: "POST" }));
       sessionStorage.setItem("visit-counted", "1");
     } else {
-      show(await (await fetch("/api/stats")).json());
+      show(await loadStats("/api/stats"));
     }
 
     // live update every 30 seconds
     setInterval(async () => {
-      try { show(await (await fetch("/api/stats")).json()); } catch {}
+      try {
+        show(await loadStats("/api/stats"));
+      } catch (error) {
+        showUnavailable(error);
+      }
     }, 30000);
-  } catch (e) {
-    el.textContent = "";
+  } catch (error) {
+    showUnavailable(error);
   }
 })();
 
