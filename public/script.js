@@ -24,65 +24,6 @@
   });
 })();
 
-
-(async () => {
-  const el = document.getElementById("visit-stats");
-  if (!el) return;
-
-  let hasDisplayedStats = false;
-
-  const show = (s) => {
-    el.innerHTML =
-      '<i class="fa-regular fa-eye" aria-hidden="true"></i> Total views: ' +
-      s.total.toLocaleString() + " | Today: " + s.today.toLocaleString();
-    hasDisplayedStats = true;
-  };
-
-  const loadStats = async (url, options) => {
-    const response = await fetch(url, options);
-    if (!response.ok) {
-      throw new Error(`Stats request failed with status ${response.status}`);
-    }
-    return response.json();
-  };
-
-  const showUnavailable = (error) => {
-    console.error("Unable to load visitor stats:", error);
-    if (!hasDisplayedStats) el.textContent = "View count unavailable";
-  };
-
-  try {
-    // count only once per browser session (refresh won't inflate it)
-    if (!sessionStorage.getItem("visit-counted")) {
-      show(await loadStats("/api/visit", { method: "POST" }));
-      sessionStorage.setItem("visit-counted", "1");
-    } else {
-      show(await loadStats("/api/stats"));
-    }
-
-    // live update every 30 seconds
-    setInterval(async () => {
-      try {
-        show(await loadStats("/api/stats"));
-      } catch (error) {
-        showUnavailable(error);
-      }
-    }, 30000);
-  } catch (error) {
-    showUnavailable(error);
-  }
-
-  // Keep the last successful count visible through a temporary API failure.
-  setInterval(async () => {
-    try {
-      show(await loadStats("/api/stats"));
-    } catch (error) {
-      showUnavailable(error);
-    }
-  }, 30000);
-})();
-
-
 // 2. SCROLL-TO-TOP BUTTON
 (() => {
   const scrollTopBtn = document.querySelector('.scroll-top');
