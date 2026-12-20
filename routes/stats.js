@@ -9,6 +9,10 @@ function todayIST() {
 
 // reuse one connection (important on Vercel serverless)
 let connPromise = null;
+mongoose.connection.on("disconnected", () => {
+  connPromise = null;
+});
+
 async function connectDB() {
   const mongoUri = process.env.MONGODB_URI || process.env.MONGO_URI;
   if (!mongoUri) {

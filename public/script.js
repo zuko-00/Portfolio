@@ -29,10 +29,13 @@
   const el = document.getElementById("visit-stats");
   if (!el) return;
 
+  let hasDisplayedStats = false;
+
   const show = (s) => {
     el.innerHTML =
       '<i class="fa-regular fa-eye" aria-hidden="true"></i> Total views: ' +
       s.total.toLocaleString() + " | Today: " + s.today.toLocaleString();
+    hasDisplayedStats = true;
   };
 
   const loadStats = async (url, options) => {
@@ -45,7 +48,7 @@
 
   const showUnavailable = (error) => {
     console.error("Unable to load visitor stats:", error);
-    el.textContent = "View count unavailable";
+    if (!hasDisplayedStats) el.textContent = "View count unavailable";
   };
 
   try {
@@ -68,6 +71,15 @@
   } catch (error) {
     showUnavailable(error);
   }
+
+  // Keep the last successful count visible through a temporary API failure.
+  setInterval(async () => {
+    try {
+      show(await loadStats("/api/stats"));
+    } catch (error) {
+      showUnavailable(error);
+    }
+  }, 30000);
 })();
 
 
